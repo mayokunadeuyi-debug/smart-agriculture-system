@@ -1,0 +1,307 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Agriculture Monitoring System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🌱 Smart Agriculture System</h1>
+        <p>Automated Drip Irrigation & Soil Health Monitoring</p>
+    </header>
+
+    <main class="container">
+
+        <!-- DASHBOARD INTRODUCTION -->
+        <section class="welcome">
+            <h2>Monitoring Dashboard</h2>
+            <p>Monitor your agricultural environment in one place.</p>
+        </section>
+
+        <!-- DEVICE CONNECTION -->
+        <section class="connection-card">
+            <div>
+                <h3>ESP32 Device</h3>
+                <p id="device-status">Not Connected</p>
+            </div>
+
+            <span id="connection-indicator" class="offline">
+                OFFLINE
+            </span>
+        </section>
+
+        <!-- SOIL MONITORING SUMMARY -->
+        <h3 class="section-title">Soil Monitoring</h3>
+
+        <section class="sensor-grid">
+
+            <div class="card">
+                <h3>Soil Moisture</h3>
+                <p class="reading">
+                    <span id="moisture">--</span>%
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Soil Temperature</h3>
+                <p class="reading">
+                    <span id="soil-temperature">--</span>°C
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Soil pH</h3>
+                <p class="reading" id="soil-ph">--</p>
+            </div>
+
+        </section>
+
+        <!-- ENVIRONMENTAL MONITORING SUMMARY -->
+        <h3 class="section-title">Environmental Monitoring</h3>
+
+        <section class="sensor-grid">
+
+            <div class="card">
+                <h3>Air Temperature</h3>
+                <p class="reading">
+                    <span id="air-temperature">--</span>°C
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Air Humidity</h3>
+                <p class="reading">
+                    <span id="humidity">--</span>%
+                </p>
+            </div>
+
+        </section>
+
+        <!-- LIVE ENVIRONMENTAL MONITORING -->
+        <h3 class="section-title">Live Environmental Monitoring</h3>
+
+        <section class="live-monitor-grid">
+
+            <!-- SOIL MOISTURE -->
+            <div class="live-card live-moisture">
+                <div class="live-card-heading">
+                    <span class="live-icon">💧</span>
+                    <span>Soil Moisture</span>
+                </div>
+
+                <div class="water-meter">
+                    <div class="water-fill" id="moisture-fill"></div>
+                    <span class="water-value" id="live-moisture">--%</span>
+                </div>
+
+                <p id="moisture-condition">
+                    Waiting for readings...
+                </p>
+            </div>
+
+            <!-- SOIL TEMPERATURE -->
+            <div class="live-card live-soil-temp">
+                <div class="live-card-heading">
+                    <span class="live-icon">🌡️</span>
+                    <span>Soil Temperature</span>
+                </div>
+
+                <div class="thermometer-area">
+                    <div class="thermometer">
+                        <div class="thermometer-tube">
+                            <div class="thermometer-level" id="soil-temp-fill"></div>
+                        </div>
+
+                        <div class="thermometer-bulb">
+                            <div class="bulb-fill"></div>
+                        </div>
+                    </div>
+
+                    <strong id="live-soil-temperature">--°C</strong>
+                </div>
+
+                <p id="soil-temp-condition">
+                    Waiting for readings...
+                </p>
+            </div>
+
+            <!-- SOIL pH -->
+            <div class="live-card live-ph">
+                <div class="live-card-heading">
+                    <span class="live-icon">🧪</span>
+                    <span>Soil pH</span>
+                </div>
+
+                <strong class="live-number" id="live-soil-ph">--</strong>
+
+                <div class="ph-meter">
+                    <div class="ph-marker" id="ph-marker"></div>
+                </div>
+
+                <div class="ph-labels">
+                    <span>Acidic</span>
+                    <span>Neutral</span>
+                    <span>Alkaline</span>
+                </div>
+
+                <p id="ph-condition">
+                    Waiting for readings...
+                </p>
+            </div>
+
+            <!-- AIR TEMPERATURE -->
+            <div class="live-card live-air-temp">
+                <div class="live-card-heading">
+                    <span class="live-icon">☀️</span>
+                    <span>Air Temperature</span>
+                </div>
+
+                <div class="thermometer-area air-thermometer">
+                    <div class="thermometer">
+                        <div class="thermometer-tube">
+                            <div class="thermometer-level" id="air-temp-fill"></div>
+                        </div>
+
+                        <div class="thermometer-bulb">
+                            <div class="bulb-fill"></div>
+                        </div>
+                    </div>
+
+                    <strong id="live-air-temperature">--°C</strong>
+                </div>
+
+                <p id="air-temp-condition">
+                    Waiting for readings...
+                </p>
+            </div>
+
+            <!-- AIR HUMIDITY -->
+            <div class="live-card live-humidity">
+                <div class="live-card-heading">
+                    <span class="live-icon">☁️</span>
+                    <span>Air Humidity</span>
+                </div>
+
+                <div class="humidity-drop">
+                    <div class="humidity-liquid" id="humidity-fill"></div>
+                    <span id="live-humidity">--%</span>
+                </div>
+
+                <p id="humidity-condition">
+                    Waiting for readings...
+                </p>
+            </div>
+
+        </section>
+
+        <!-- SENSOR HISTORY GRAPHS -->
+        <h3 class="section-title">Sensor History & Trends</h3>
+
+        <section class="chart-card chart-moisture">
+            <div class="chart-heading">
+                <div class="chart-icon">💧</div>
+                <div>
+                    <h3>Soil Moisture</h3>
+                    <p>Moisture readings over time</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="moistureChart"></canvas>
+            </div>
+        </section>
+
+        <section class="chart-card chart-soil-temp">
+            <div class="chart-heading">
+                <div class="chart-icon">🌡️</div>
+                <div>
+                    <h3>Soil Temperature</h3>
+                    <p>Temperature readings over time</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="soilTemperatureChart"></canvas>
+            </div>
+        </section>
+
+        <section class="chart-card chart-ph">
+            <div class="chart-heading">
+                <div class="chart-icon">🧪</div>
+                <div>
+                    <h3>Soil pH</h3>
+                    <p>Soil acidity and alkalinity trends</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="soilPHChart"></canvas>
+            </div>
+        </section>
+
+        <section class="chart-card chart-air-temp">
+            <div class="chart-heading">
+                <div class="chart-icon">☀️</div>
+                <div>
+                    <h3>Air Temperature</h3>
+                    <p>Environmental temperature trends</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="airTemperatureChart"></canvas>
+            </div>
+        </section>
+
+        <section class="chart-card chart-humidity">
+            <div class="chart-heading">
+                <div class="chart-icon">☁️</div>
+                <div>
+                    <h3>Air Humidity</h3>
+                    <p>Environmental humidity trends</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="airHumidityChart"></canvas>
+            </div>
+        </section>
+
+        <!-- INFORMATION -->
+        <section class="information-card">
+            <h3>System Information</h3>
+
+            <p>
+                The dashboard is currently operating in demonstration mode.
+                Actual sensor readings and device status will be available
+                after connecting the ESP32 and online database.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        Smart Agriculture System | Final Year Project
+    </footer>
+
+    <!-- CHART.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- FIREBASE -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1117 @@
+
+/* =================================
+   SMART AGRICULTURE SYSTEM
+   MODERN DASHBOARD DESIGN
+================================= */
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f6f2;
+    color: #26352b;
+}
+
+/* HEADER */
+
+header {
+    background: #14532d;
+    color: white;
+    padding: 28px 15px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 13px;
+    color: #d1e7d5;
+    line-height: 1.5;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 25px auto;
+}
+
+/* WELCOME SECTION */
+
+.welcome {
+    margin-bottom: 24px;
+}
+
+.welcome h2 {
+    color: #14532d;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #718075;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* SECTION HEADINGS */
+
+.section-title {
+    color: #14532d;
+    font-size: 18px;
+    margin: 27px 0 14px;
+}
+
+/* ESP32 CONNECTION CARD */
+
+.connection-card {
+    background: white;
+    padding: 20px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.connection-card h3 {
+    color: #14532d;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.connection-card p {
+    color: #718075;
+    font-size: 13px;
+}
+
+/* CONNECTION INDICATORS */
+
+.offline {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.online {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* SENSOR GRID */
+
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+/* SENSOR CARDS */
+
+.card {
+    background: white;
+    padding: 21px 15px;
+    border-radius: 13px;
+    border-left: 5px solid #16a34a;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.card h3 {
+    font-size: 13px;
+    color: #718075;
+    margin-bottom: 15px;
+}
+
+.reading {
+    font-size: 27px;
+    font-weight: bold;
+    color: #166534;
+}
+
+/* =================================
+   COLOURFUL SENSOR GRAPH CARDS
+================================= */
+
+.chart-card {
+    padding: 19px 15px;
+    border-radius: 18px;
+    margin-bottom: 17px;
+    box-shadow: 0 5px 16px rgba(0,0,0,0.045);
+    overflow: hidden;
+}
+
+.chart-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.chart-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.chart-heading h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.chart-heading p {
+    font-size: 12px;
+    line-height: 1.4;
+    opacity: 0.75;
+}
+
+/* GRAPH HEIGHT */
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 205px;
+}
+
+/* SOIL MOISTURE - GREEN */
+
+.chart-moisture {
+    background: linear-gradient(145deg, #ecfdf3, #d1fae5);
+}
+
+.chart-moisture .chart-icon {
+    background: #bbf7d0;
+}
+
+.chart-moisture h3 {
+    color: #166534;
+}
+
+/* SOIL TEMPERATURE - ORANGE */
+
+.chart-soil-temp {
+    background: linear-gradient(145deg, #fff7ed, #ffedd5);
+}
+
+.chart-soil-temp .chart-icon {
+    background: #fed7aa;
+}
+
+.chart-soil-temp h3 {
+    color: #c2410c;
+}
+
+/* SOIL PH - PURPLE */
+
+.chart-ph {
+    background: linear-gradient(145deg, #faf5ff, #f3e8ff);
+}
+
+.chart-ph .chart-icon {
+    background: #e9d5ff;
+}
+
+.chart-ph h3 {
+    color: #7e22ce;
+}
+
+/* AIR TEMPERATURE - RED */
+
+.chart-air-temp {
+    background: linear-gradient(145deg, #fff1f2, #ffe4e6);
+}
+
+.chart-air-temp .chart-icon {
+    background: #fecdd3;
+}
+
+.chart-air-temp h3 {
+    color: #be123c;
+}
+
+/* AIR HUMIDITY - BLUE */
+
+.chart-humidity {
+    background: linear-gradient(145deg, #f0f9ff, #e0f2fe);
+}
+
+.chart-humidity .chart-icon {
+    background: #bae6fd;
+}
+
+.chart-humidity h3 {
+    color: #0369a1;
+}
+
+/* IRRIGATION CARD */
+
+.irrigation-card {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.irrigation-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.irrigation-heading h3 {
+    color: #14532d;
+    font-size: 17px;
+}
+
+/* VALVE STATUS */
+
+.valve-off {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.valve-on {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#irrigation-status {
+    color: #526457;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.small-text {
+    color: #89958b;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* SYSTEM INFORMATION */
+
+.information-card {
+    background: #e3f2e7;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 22px;
+}
+
+.information-card h3 {
+    color: #166534;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.information-card p {
+    color: #46634d;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 28px 12px;
+    color: #718075;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* SMALL PHONE SCREENS */
+
+@media (max-width: 350px) {
+    .sensor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .chart-container {
+        height: 180px;
+    }
+}
+
+/* TABLET AND DESKTOP */
+
+@media (min-width: 700px) {
+    .sensor-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .chart-container {
+        height: 260px;
+    }
+
+    .chart-card {
+        padding: 22px;
+    }
+}
+
+/* LIVE SENSOR MONITORING */
+
+.live-monitor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.live-card {
+    background: #ffffff;
+    padding: 16px;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    text-align: center;
+    overflow: hidden;
+}
+
+.live-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.live-icon {
+    font-size: 20px;
+}
+
+/* WATER AND HUMIDITY METERS */
+
+.water-meter,
+.humidity-meter {
+    width: 65px;
+    height: 105px;
+    margin: 0 auto 12px;
+    border: 3px solid #dce8e0;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    background: #f1f6f2;
+}
+
+.water-fill,
+.humidity-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    transition: height 1s ease;
+}
+
+.water-fill {
+    background: linear-gradient(to top, #15803d, #4ade80);
+}
+
+.humidity-fill {
+    background: linear-gradient(to top, #0284c7, #7dd3fc);
+}
+
+.water-value,
+#live-humidity {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #26352b;
+    z-index: 2;
+}
+
+/* THERMOMETERS */
+
+.thermometer-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 12px 0;
+}
+
+.thermometer {
+    width: 25px;
+    height: 105px;
+    border: 3px solid #dce8e0;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    background: #f1f6f2;
+}
+
+.thermometer-level {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(to top, #f97316, #facc15);
+    transition: height 1s ease;
+}
+
+.live-air-temp .thermometer-level {
+    background: linear-gradient(to top, #dc2626, #fca5a5);
+}
+
+.thermometer-area strong {
+    font-size: 18px;
+}
+
+/* SOIL PH METER */
+
+.live-number {
+    display: block;
+    font-size: 27px;
+    margin: 15px 0;
+    color: #7c3aed;
+}
+
+.ph-meter {
+    height: 13px;
+    width: 100%;
+    border-radius: 20px;
+    position: relative;
+    background: linear-gradient(
+        to right,
+        #ef4444,
+        #f97316,
+        #eab308,
+        #22c55e,
+        #3b82f6,
+        #8b5cf6
+    );
+    margin: 20px 0 8px;
+}
+
+.ph-marker {
+    position: absolute;
+    top: -6px;
+    left: 0%;
+    width: 5px;
+    height: 25px;
+    background: #26352b;
+    border: 2px solid white;
+    border-radius: 5px;
+    transform: translateX(-50%);
+    transition: left 1s ease;
+}
+
+.ph-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #64748b;
+}
+
+.live-card p {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 12px;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 360px) {
+    .live-monitor-grid {
+        gap: 10px;
+    }
+
+    .live-card {
+        padding: 12px 8px;
+    }
+
+    .live-card-heading {
+        font-size: 12px;
+    }
+}
+
+@media (min-width: 700px) {
+    .live-monitor-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* REALISTIC THERMOMETER DESIGN */
+
+.thermometer {
+    width: 30px;
+    height: 125px;
+    position: relative;
+    border: none;
+    background: transparent;
+    overflow: visible;
+    display: flex;
+    justify-content: center;
+}
+
+/* GLASS TUBE */
+
+.thermometer-tube {
+    position: absolute;
+    top: 0;
+    width: 15px;
+    height: 105px;
+    border: 3px solid #cbd5e1;
+    border-radius: 15px 15px 5px 5px;
+    background: rgba(255,255,255,0.75);
+    overflow: hidden;
+    box-shadow: inset 2px 0 4px rgba(0,0,0,0.08);
+}
+
+/* COLOURED LIQUID */
+
+.thermometer-level {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(
+        to right,
+        #dc2626,
+        #fb7185
+    );
+    border-radius: 10px 10px 0 0;
+    transition: height 1s ease;
+}
+
+/* ROUNDED BULB */
+
+.thermometer-bulb {
+    position: absolute;
+    bottom: 0;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: #dc2626;
+    border: 3px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 2px 2px 5px rgba(255,255,255,0.5);
+    z-index: 2;
+}
+
+.bulb-fill {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        #fb7185,
+        #dc2626
+    );
+}
+
+/* SOIL THERMOMETER COLOUR */
+
+.live-soil-temp .thermometer-bulb {
+    background: #f97316;
+}
+
+.live-soil-temp .bulb-fill {
+    background: linear-gradient(
+        135deg,
+        #fdba74,
+        #f97316
+    );
+}
+
+/* AIR THERMOMETER COLOUR */
+
+.live-air-temp .thermometer-bulb {
+    background: #dc2626;
+}
+
+.live-air-temp .bulb-fill {
+    background: linear-gradient(
+        135deg,
+        #fca5a5,
+        #dc2626
+    );
+}
+
+/* REALISTIC BLUE WATER ANIMATION */
+
+.water-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    overflow: hidden;
+    background: linear-gradient(
+        to top,
+        #0277bd 0%,
+        #0288d1 35%,
+        #29b6f6 70%,
+        #81d4fa 100%
+    );
+    transition: height 1s ease;
+}
+
+.water-fill::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: -50%;
+    width: 200%;
+    height: 14px;
+    border-radius: 45% 55% 50% 50%;
+    background: rgba(255, 255, 255, 0.75);
+    filter: blur(2px);
+    animation: natural-water 2.2s ease-in-out infinite alternate;
+}
+
+.water-fill::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: -50%;
+    width: 200%;
+    height: 11px;
+    border-radius: 55% 45% 60% 40%;
+    background: rgba(255,255,255,0.2);
+    animation: natural-water 3s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes natural-water {
+    0% {
+        transform: translateX(-12%) translateY(1px) rotate(-3deg);
+    }
+    50% {
+        transform: translateX(8%) translateY(-2px) rotate(3deg);
+    }
+    100% {
+        transform: translateX(-5%) translateY(2px) rotate(-2deg);
+    }
+}
+
+
+/*REALISTIC WATER-DROP*/
+.humidity-drop {
+    width: 82px;
+    height: 108px;
+    margin: 15px auto;
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #e0f7ff,
+        #bae6fd
+    );
+
+    clip-path: ellipse(50% 50% at 50% 50%);
+    border-radius: 50%;
+}
+
+/* WATER DROP OUTLINE */
+.humidity-drop {
+    clip-path: path("M41 0 C32 17 5 45 5 70 C5 92 21 108 41 108 C61 108 77 92 77 70 C77 45 50 17 41 0 Z");
+}
+
+.humidity-liquid {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(to top, #075985, #0284c7, #38bdf8, #7dd3fc);
+    transition: height 1s ease;
+    z-index: 1;
+}
+
+.humidity-liquid::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: -50%;
+    width: 200%;
+    height: 10px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    animation: humidity-wave 3s ease-in-out infinite alternate;
+}
+
+@keyframes humidity-wave {
+    0% {
+        transform: translateX(-12%) translateY(1px) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateX(8%) translateY(-2px) rotate(3deg);
+    }
+
+    100% {
+        transform: translateX(-5%) translateY(2px) rotate(-2deg);
+    }
+}
+.humidity-drop::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 19px;
+    width: 10px;
+    height: 27px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.8);
+    transform: rotate(25deg);
+    z-index: 2;
+}
+
+.humidity-drop span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #164e63;
+    z-index: 3;
+}
+
+/* AIR TEMPERATURE THERMOMETER */
+
+.thermometer-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.thermometer-area .thermometer {
+    width: 30px;
+    height: 125px;
+    position: relative;
+}
+
+.thermometer-area .thermometer-tube {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 105px;
+    border: 3px solid #cbd5e1;
+    border-radius: 15px 15px 5px 5px;
+    background: rgba(255,255,255,0.75);
+    overflow: hidden;
+}
+
+.thermometer-area .thermometer-level {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(
+        to top,
+        #dc2626,
+        #f97316,
+        #fbbf24
+    );
+    transition: height 1s ease;
+}
+
+.thermometer-area .thermometer-bulb {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #f97316;
+    border: 3px solid #cbd5e1;
+    z-index: 2;
+}
+
+.thermometer-area .bulb-fill {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: #ea580c;
+}
+
+.thermometer-area strong {
+    font-size: 17px;
+    color: #ea580c;
+}
+
+/* SOIL PH MONITOR */
+
+.ph-meter {
+    width: 100%;
+    max-width: 280px;
+    height: 16px;
+    margin: 18px auto 10px;
+    position: relative;
+    border-radius: 20px;
+    background: linear-gradient(
+        to right,
+        #dc2626 0%,
+        #f97316 25%,
+        #facc15 42%,
+        #22c55e 50%,
+        #06b6d4 65%,
+        #3b82f6 80%,
+        #8b5cf6 100%
+    );
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
+    overflow: visible;
+}
+
+/* MOVING PH MARKER */
+
+.ph-marker {
+    animation: ph-pulse 2s ease-in-out infinite;
+}
+
+@keyframes ph-pulse {
+    0%, 100% {
+        box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+    }
+
+    50% {
+        box-shadow: 0 0 10px rgba(255,255,255,0.9),
+                    0 0 15px rgba(124,58,237,0.5);
+    }
+}
+
+/* PH SCALE LABELS */
+
+.ph-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 12px;
+    color: #64748b;
+}
+
+/* PH READING */
+
+.live-number {
+    display: block;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: #7c3aed;
+    margin-bottom: 8px;
+}
+
+
+/* =================================
+   RESPONSIVE DASHBOARD ADJUSTMENTS
+================================= */
+
+/* PREVENT GRID OVERFLOW */
+
+.sensor-grid,
+.live-monitor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card,
+.live-card,
+.chart-card {
+    min-width: 0;
+}
+
+.chart-card {
+    width: 100%;
+}
+
+.chart-container {
+    width: 100%;
+    max-width: 100%;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 480px) {
+
+    .container {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    header {
+        padding: 23px 12px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .welcome h2 {
+        font-size: 20px;
+    }
+
+    .section-title {
+        font-size: 17px;
+        margin-top: 24px;
+    }
+
+    .sensor-grid,
+    .live-monitor-grid {
+        gap: 11px;
+    }
+
+    .card {
+        padding: 17px 11px;
+    }
+
+    .reading {
+        font-size: 23px;
+    }
+
+    .live-card {
+        padding: 14px 9px;
+    }
+
+    .live-card-heading {
+        font-size: 12px;
+        gap: 5px;
+    }
+
+    .live-icon {
+        font-size: 17px;
+    }
+
+    .chart-card {
+        padding: 16px 12px;
+    }
+
+    .chart-container {
+        height: 195px;
+    }
+
+    .connection-card {
+        padding: 16px 13px;
+    }
+
+    .information-card {
+        padding: 15px;
+    }
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 350px) {
+
+    .sensor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .live-monitor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .live-card {
+        padding: 12px 7px;
+    }
+
+    .live-card-heading {
+        font-size: 11px;
+    }
+
+    .chart-container {
+        height: 180px;
+    }
+
+    .chart-heading h3 {
+        font-size: 14px;
+    }
+
+    .chart-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        font-size: 20px;
+    }
+}
+
+/* TABLETS AND DESKTOP */
+
+@media (min-width: 700px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .sensor-grid,
+    .live-monitor-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .live-card {
+        padding: 20px 15px;
+    }
+
+    .chart-container {
+        height: 260px;
+    }
+}
+
+/* LARGE DESKTOP SCREENS */
+
+@media (min-width: 1100px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .live-monitor-grid {
+        gap: 20px;
+    }
+
+    .chart-card {
+        padding: 23px;
+    }
+}
