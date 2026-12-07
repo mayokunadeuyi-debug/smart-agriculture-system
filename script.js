@@ -363,28 +363,54 @@ function updateLiveIndicators(data) {
 }
 
 
-// DISPLAY IRRIGATION STATUS
+// DISPLAY WATER PUMP AND DRIP IRRIGATION STATUS
 function updateIrrigationStatus(data) {
 
-    const status = document.getElementById("irrigation-status");
-    const indicator = document.getElementById("valve-indicator");
+    // WATER PUMP
+    const pumpStatus = String(data.pumpStatus || "OFF").toUpperCase();
 
-    const valveStatus =
-        String(data.irrigationStatus || "OFF").toUpperCase();
+    const pumpIndicator = document.getElementById("pump-indicator");
+    const pumpText = document.getElementById("pump-status");
+    const pumpLogo = document.getElementById("pump-logo");
 
-    if (status) {
-        status.textContent =
-            valveStatus === "ON"
-                ? "Irrigation is currently ON."
-                : "Irrigation is currently OFF.";
+    if (pumpIndicator) {
+        pumpIndicator.textContent = pumpStatus;
+        pumpIndicator.classList.toggle("valve-on", pumpStatus === "ON");
+        pumpIndicator.classList.toggle("valve-off", pumpStatus !== "ON");
     }
 
-    if (indicator) {
+    if (pumpText) {
+        pumpText.textContent = pumpStatus === "ON"
+            ? "Water pump is currently running."
+            : "Water pump is currently OFF.";
+    }
 
-        indicator.textContent = valveStatus;
+    if (pumpLogo) {
+        pumpLogo.classList.toggle("active", pumpStatus === "ON");
+    }
 
-        indicator.style.backgroundColor =
-            valveStatus === "ON" ? "#16a34a" : "#dc2626";
+
+    // DRIP IRRIGATION
+    const irrigationStatus = String(data.irrigationStatus || "OFF").toUpperCase();
+
+    const valveIndicator = document.getElementById("valve-indicator");
+    const irrigationText = document.getElementById("irrigation-status");
+    const dripLogo = document.getElementById("drip-logo");
+
+    if (valveIndicator) {
+        valveIndicator.textContent = irrigationStatus;
+        valveIndicator.classList.toggle("valve-on", irrigationStatus === "ON");
+        valveIndicator.classList.toggle("valve-off", irrigationStatus !== "ON");
+    }
+
+    if (irrigationText) {
+        irrigationText.textContent = irrigationStatus === "ON"
+            ? "Drip irrigation is currently active."
+            : "Drip irrigation is currently inactive.";
+    }
+
+    if (dripLogo) {
+        dripLogo.classList.toggle("active", irrigationStatus === "ON");
     }
 }
 
