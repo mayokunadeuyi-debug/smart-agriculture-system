@@ -274,7 +274,71 @@
                 <canvas id="airHumidityChart"></canvas>
             </div>
         </section>
+        
+<!-- IRRIGATION SYSTEM MONITORING -->
 
+<h3 class="section-title">Irrigation System Monitoring</h3>
+
+<section class="irrigation-card">
+
+    <!-- WATER PUMP -->
+
+    <div class="irrigation-heading">
+
+        <div class="irrigation-title">
+            <div class="system-logo pump-logo" id="pump-logo">
+                <svg viewBox="0 0 64 64">
+                    <circle cx="32" cy="32" r="23"/>
+                    <path d="M22 24 H42 V40 H22 Z"/>
+                    <path d="M42 28 H50 V36 H42"/>
+                    <path d="M22 28 H15 V36 H22"/>
+                    <path d="M27 24 V18 H37 V24"/>
+                    <path d="M27 40 V46 H37 V40"/>
+                </svg>
+            </div>
+
+            <h3>Water Pump</h3>
+        </div>
+
+        <span id="pump-indicator" class="valve-off">OFF</span>
+
+    </div>
+
+    <p id="pump-status">
+        Water pump is currently OFF.
+    </p>
+
+
+    <!-- DRIP IRRIGATION -->
+
+    <div class="irrigation-heading" style="margin-top: 25px;">
+
+        <div class="irrigation-title">
+            <div class="system-logo drip-logo" id="drip-logo">
+                <svg viewBox="0 0 64 64">
+                    <path d="M32 8 C26 19 16 29 16 39 A16 16 0 0 0 48 39 C48 29 38 19 32 8 Z"/>
+                    <path d="M24 40 Q25 47 32 48"/>
+                </svg>
+            </div>
+
+            <h3>Drip Irrigation</h3>
+        </div>
+
+        <span id="valve-indicator" class="valve-off">OFF</span>
+
+    </div>
+
+    <p id="irrigation-status">
+        Drip irrigation is currently inactive.
+    </p>
+
+    <p class="small-text">
+        Displays the operating status of the water pump
+        and automated drip irrigation system.
+    </p>
+
+</section>
+      
         <!-- INFORMATION -->
         <section class="information-card">
             <h3>System Information</h3>

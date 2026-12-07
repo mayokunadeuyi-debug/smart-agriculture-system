@@ -1115,3 +1115,126 @@ footer {
         padding: 23px;
     }
 }
+
+/* =================================
+   IRRIGATION SYSTEM LOGO ANIMATIONS
+================================= */
+
+.irrigation-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.irrigation-title h3 {
+    margin: 0;
+}
+
+/* LOGO CONTAINER */
+
+.system-logo {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.system-logo svg {
+    width: 29px;
+    height: 29px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* WATER PUMP COLOURS */
+
+.pump-logo {
+    color: #0284c7;
+    background: #e0f2fe;
+}
+
+/* DRIP IRRIGATION COLOURS */
+
+.drip-logo {
+    color: #16a34a;
+    background: #dcfce7;
+}
+
+/* PUMP ON ANIMATION */
+
+.pump-logo.active {
+    animation: pumpSwerve 1.5s ease-in-out infinite,
+               pumpPulse 2s ease-in-out infinite;
+}
+
+/* DRIP ON ANIMATION */
+
+.drip-logo.active {
+    animation: dripSwerve 2s ease-in-out infinite,
+               dripPulse 2s ease-in-out infinite;
+}
+
+/* PUMP SWERVING */
+
+@keyframes pumpSwerve {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(5deg);
+    }
+    75% {
+        transform: rotate(-5deg);
+    }
+}
+
+/* DRIP SWERVING */
+
+@keyframes dripSwerve {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    25% {
+        transform: translateY(-3px);
+    }
+    50% {
+        transform: translateY(1px);
+    }
+    75% {
+        transform: translateY(-2px);
+    }
+}
+
+/* GENTLE PULSING */
+
+@keyframes pumpPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(2,132,199,0.15);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(2,132,199,0.08);
+    }
+}
+
+@keyframes dripPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(22,163,74,0.15);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(22,163,74,0.08);
+    }
+}
+
+/* OFF STATE */
+
+.system-logo:not(.active) {
+    animation: none;
+    opacity: 0.55;
+}
